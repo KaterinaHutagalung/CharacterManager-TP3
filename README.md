@@ -12,8 +12,6 @@ Proyek ini bertujuan untuk menerapkan konsep Object-Oriented Programming (OOP) m
 |---|---|
 | Nama | Katerina Hutagalung |
 | NIM | 253303621250 |
-| Universitas | Universitas Prima Indonesia |
-| Fakultas | Sains dan Teknologi |
 | Program Studi | Sistem Informasi |
 | Angkatan | 2025 |
 | Kelas | Sistem Informasi Kelas Pagi B |
