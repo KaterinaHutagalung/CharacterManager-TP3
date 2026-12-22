@@ -91,3 +91,14 @@ Proyek Character Manager TP3 dibuat sebagai bagian dari proses pembelajaran Pemr
 ---
 
 **© 2026 Katerina Hutagalung – Character Manager TP3**
+
+**© 2026 Katerina Hutagalung – Character Manager TP3**
+
+## Dokumentasi dan Laporan
+
+**Laporan Analisis Character Manager TP3**
+
+Nama: Katerina Hutagalung  
+NIM: 253303621250
+
+[Lihat Laporan Analisis Character Manager TP3](https://docs.google.com/document/d/11uU0rm-oANwucD3TSQJAlwSvilaybl0_vHSGsGFbpGY/edit?usp=sharing)
