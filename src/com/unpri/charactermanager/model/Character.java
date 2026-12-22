@@ -1,8 +1,8 @@
+
 package com.unpri.charactermanager.model;
 
 public class Character {
 
-    // Atribut private (Encapsulation)
     private String name;
     private CharacterType type;
     private int level;
@@ -10,17 +10,21 @@ public class Character {
     private int attack;
     private int mana;
 
-    // Constructor pertama: tanpa parameter
+    private static int totalCharacterCreated = 0;
+
+    // Constructor tanpa parameter
     public Character() {
         this("Unknown", CharacterType.WARRIOR, 1);
     }
 
-    // Constructor kedua: dengan parameter
+    // Constructor dengan parameter
     public Character(String name, CharacterType type, int level) {
         setName(name);
         setType(type);
         setLevel(level);
         this.mana = 0;
+
+        totalCharacterCreated++;
     }
 
     // Getter dan Setter Name
@@ -57,15 +61,13 @@ public class Character {
     }
 
     public void setLevel(int level) {
-        if (level < 1) {
+        if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
-                "Level minimal adalah 1!"
+                "Level harus antara 1 sampai 99!"
             );
         }
 
         this.level = level;
-
-        // HP dan attack dihitung ulang berdasarkan level
         this.hitPoints = 100 + (level - 1) * 10;
         this.attack = 10 + (level - 1) * 5;
     }
@@ -98,12 +100,11 @@ public class Character {
         this.attack = attack;
     }
 
-    // Mini-Challenge: Getter Mana
+    // Getter dan Setter Mana
     public int getMana() {
         return mana;
     }
 
-    // Mini-Challenge: Setter Mana dengan validasi
     public void setMana(int mana) {
         if (mana < 0) {
             throw new IllegalArgumentException(
@@ -113,14 +114,42 @@ public class Character {
         this.mana = mana;
     }
 
-    // Method Level Up
+    // Level Up
     public void levelUp() {
         setLevel(this.level + 1);
     }
 
-    // Mini-Challenge: Mengecek apakah karakter masih hidup
+    // Mengecek karakter hidup
     public boolean isAlive() {
         return hitPoints > 0;
+    }
+
+    // Mengambil total objek Character
+    public static int getTotalCharacterCreated() {
+        return totalCharacterCreated;
+    }
+
+    // Membandingkan karakter berdasarkan nama
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof Character)) {
+            return false;
+        }
+
+        Character other = (Character) obj;
+
+        return name.equalsIgnoreCase(other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return name.toLowerCase(
+            java.util.Locale.ROOT
+        ).hashCode();
     }
 
     // Menampilkan informasi karakter
